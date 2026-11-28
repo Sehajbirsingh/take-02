@@ -137,9 +137,8 @@ if not report.get("daily"):
     st.stop()
 
 st.caption(f"{catalogue[product_id]['category']}  ·  {report['units_sold']:,} units sold in the period")
-# demo:metrics:start
-# Add the three margin cards here.
-# demo:metrics:end
+
+
 
 daily = pd.DataFrame(report["daily"]).sort_values("sale_date")
 daily_display = pd.DataFrame({
