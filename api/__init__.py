@@ -1,0 +1,1 @@
+"""Retail margin HTTP service."""

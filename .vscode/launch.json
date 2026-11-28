@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "FastAPI", "type": "debugpy", "request": "launch", "module": "uvicorn", "args": ["api.server:app", "--port", "8765", "--reload", "--reload-dir", "api", "--reload-dir", "warehouse"], "cwd": "${workspaceFolder}", "console": "integratedTerminal", "subProcess": true},
+    {"name": "Streamlit", "type": "debugpy", "request": "launch", "module": "streamlit", "args": ["run", "dashboard/app.py", "--server.address", "127.0.0.1", "--server.port", "8511", "--server.headless", "true", "--server.runOnSave", "true", "--browser.gatherUsageStats", "false"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"}
+  ],
+  "compounds": [{"name": "Retail demo: API + dashboard", "configurations": ["FastAPI", "Streamlit"], "stopAll": true}]
+}
