@@ -91,3 +91,8 @@ def products() -> list[dict]:
         return list_products(db)
 
 
+@app.get("/products/{product_id}/margin")
+def margin(product_id: str, window: ReportWindow = Depends(report_window)):
+    with warehouse() as db:
+        result = product_margin(db, window.start, window.end, product_id)
+    return result or {}
